@@ -659,7 +659,7 @@ let S = {
   eidolon: {}, // eidolon level per character (0-6)
   form: {}, // "base" | "asc" per character (asc is default once unlocked)
   campaign: {}, // { planetId: stagesCleared }
-  mode: "infinite",
+  mode: "campaign",
   infStage: 1,
   inCampaign: false,
   admin: false,
@@ -675,6 +675,7 @@ try{
   const d = localStorage.getItem("srs_v6");
   if(d) S = Object.assign(S, JSON.parse(d));
 }catch(e){}
+S.mode = "campaign"; // the game starting screen always opens on the Campaign Mode tab
 
 const save = ()=>{ if(S.admin){ S.jade = 999999999; S.cp = S.cp || {}; for(const c0 of ROSTER) S.cp[c0[0]] = 999999999; } try{ localStorage.setItem("srs_v6", JSON.stringify(S)); }catch(e){} };
 const $ = s => document.querySelector(s);
